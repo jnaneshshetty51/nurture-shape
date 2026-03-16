@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-blush: #F2A7BB;
+  --color-blush-light: #F9D5E0;
+  --color-gold: #C9A84C;
+  --color-beige: #F5EDE0;
+  --color-ivory: #FFFAF4;
+  --color-charcoal: #1C1C1E;
+  --section-padding: 5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+
+  body {
+    background-color: #FFFAF4;
+    color: #2C2C2E;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FFFAF4;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C9A84C;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background-color: #F9D5E0;
+    color: #2C2C2E;
+  }
+}
+
+@layer components {
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+
+  .container-base {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-7 py-3.5 rounded-pill
+           bg-blush-gradient text-white
+           font-body font-semibold text-sm
+           tracking-wide uppercase
+           shadow-luxury transition-all duration-300
+           hover:shadow-gold-glow hover:scale-[1.03]
+           active:scale-[0.98] cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           px-7 py-3.5 rounded-pill
+           border-2 border-gold text-gold
+           font-body font-semibold text-sm tracking-wide uppercase
+           transition-all duration-300
+           hover:bg-gold hover:text-white cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-pill
+           text-text-secondary font-body font-medium text-sm
+           transition-all duration-200
+           hover:text-gold cursor-pointer;
+  }
+
+  .treatment-card {
+    @apply bg-ivory rounded-card p-6
+           border border-transparent
+           shadow-card transition-all duration-300
+           hover:border-gold hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  .section-label {
+    @apply text-xs font-body font-semibold tracking-[0.15em] uppercase text-gold;
+  }
+
+  .section-title {
+    @apply font-heading font-semibold text-display-md text-text-primary;
+  }
+
+  .section-subtitle {
+    @apply font-body text-text-secondary text-lg leading-relaxed;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3.5 rounded-xl
+           bg-white border border-beige
+           font-body text-text-primary text-sm
+           placeholder:text-text-muted
+           focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold
+           transition-all duration-200;
+  }
+
+  .gold-divider {
+    @apply h-px w-20 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto;
+  }
+}
